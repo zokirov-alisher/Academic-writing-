@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>AkademikYozuv — Academic Writing Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="AkademikYozuv">
+        <span class="brand-name">Akademik<span>Yozuv</span></span>
+        <span class="brand-caption" data-i18n="brandCaption">Akademik yozuv yordamchisi</span>
+      </a>
+      <div class="topbar-right">
+        <div class="online-pill"><i></i><span data-i18n="workspace">Ish maydoni</span></div>
+        <label class="language-control"><span data-i18n="language">Til</span>
+          <select id="language" aria-label="Interface language">
+            <option value="uz">O‘zbekcha</option>
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+          </select>
+        </label>
+        <button class="guide-link" id="guideJump" type="button"><span data-i18n="guideLink">Qo‘llanma</span><b>↗</b></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow"><span></span><span data-i18n="eyebrow">ACADEMIC WRITING STUDIO</span></div>
+          <h1 data-i18n="headline">Fikringizni aniq yozing.<br><em>Matningizni mukammallashtiring.</em></h1>
+          <p data-i18n="subhead">Matnni bir joyda yozing, tahlil qiling va akademik uslubga moslang.</p>
+        </div>
+        <div class="welcome-note">
+          <div class="note-icon">✦</div>
+          <div><strong data-i18n="noteTitle">Yozish maydoni</strong><span data-i18n="noteText">Tartibli. Sodda. Bir oynada.</span></div>
+        </div>
+      </section>
+
+      <section class="workspace-grid" aria-label="Writing workspace">
+        <section class="editor-card card">
+          <div class="card-top">
+            <div><div class="section-kicker" data-i18n="yourText">YOUR DOCUMENT</div><h2 data-i18n="editorTitle">Matn muharriri</h2></div>
+            <span class="live-label"><i></i><span data-i18n="autosave">Tahrirlash maydoni</span></span>
+          </div>
+          <div class="editor-toolbar">
+            <span class="document-label"><span class="doc-icon">▤</span><span data-i18n="document">Yangi hujjat</span></span>
+            <button class="subtle-button" id="exampleBtn" type="button">＋ <span data-i18n="sample">Namuna</span></button>
+          </div>
+          <textarea id="editor" spellcheck="true" placeholder="Matningizni shu yerga yozing yoki joylashtiring..." data-i18n-placeholder="editorPlaceholder"></textarea>
+          <div class="editor-meta">
+            <div class="count-group"><span id="wordCount">0 so‘z</span><span class="meta-divider">·</span><span id="charCount">0 belgi</span></div>
+            <span class="privacy-label"><span>◈</span><span data-i18n="localOnly">Matn brauzeringizda qoladi</span></span>
+          </div>
+          <div class="editor-bottom">
+            <div class="editor-hint"><span>✧</span><span data-i18n="hint">Yaxshi matn — aniq fikr va ishonchli dalildan boshlanadi.</span></div>
+            <button class="primary-button" id="analyzeBtn" type="button"><span>✦</span><span data-i18n="analyze">Matnni tahlil qilish</span><b>→</b></button>
+          </div>
+        </section>
+
+        <section class="results-card card">
+          <div class="results-header">
+            <div><div class="section-kicker" data-i18n="writingAssistant">WRITING ASSISTANT</div><h2 data-i18n="resultsTitle">Tahlil natijalari</h2></div>
+            <span class="result-status" id="resultStatus"><i></i><span data-i18n="waiting">Kutilmoqda</span></span>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="corrections" role="tab" aria-selected="true"><span>⌁</span><span data-i18n="tabReview">Xatolar va tavsiyalar</span><b id="issueCount">0</b></button>
+            <button class="tab" data-tab="paraphrase" role="tab" aria-selected="false"><span>⟳</span><span data-i18n="tabParaphrase">Parafraz</span></button>
+          </div>
+          <div class="result-body" id="correctionsView">
+            <div class="empty-illustration"><div class="empty-symbol">✦</div><h3 data-i18n="emptyTitle">Matningizni tahlil qilishga tayyormiz</h3><p data-i18n="emptyText">Chap tomonga matn kiriting va “Matnni tahlil qilish” tugmasini bosing. Tavsiyalar shu yerda chiqadi.</p></div>
+            <div id="issues" class="issues-list"></div>
+          </div>
+          <div class="result-body hidden" id="paraphraseView">
+            <div class="paraphrase-heading"><div class="paraphrase-icon">⟳</div><div><h3 data-i18n="paraTitle">Akademik parafraz</h3><p data-i18n="paraDesc">Matnning mazmunini saqlagan holda boshqacha ifodalash.</p></div></div>
+            <div id="paraphraseOutput" class="paraphrase-output" data-i18n="paraPlaceholder">Parafraz natijasi shu yerda ko‘rinadi.</div>
+            <div class="para-actions"><span class="para-disclaimer" data-i18n="paraDisclaimer">Natijani ishlatishdan oldin mazmunini tekshiring.</span><button class="secondary-button" id="copyParaphrase" type="button">▣ <span data-i18n="copy">Nusxalash</span></button></div>
+            <button class="outline-button" id="paraphraseBtn" type="button"><span>⟳</span><span data-i18n="makeParaphrase">Parafraz yaratish</span></button>
+          </div>
+          <div class="results-foot"><span>✧</span><span data-i18n="footNote">Avtomatik tavsiyalar matnni yaxshilashga yordam beradi, lekin ekspert tekshiruvining o‘rnini bosmaydi.</span></div>
+        </section>
+      </section>
+
+      <section class="guide-section" id="writingGuide">
+        <div class="guide-heading">
+          <div><div class="section-kicker" data-i18n="guideKicker">QUICK WRITING GUIDE</div><h2 data-i18n="guideTitle">Akademik yozuv <em>qoidalari</em></h2><p data-i18n="guideSub">Yaxshi ilmiy matn uchun to‘rtta asosiy tamoyil.</p></div>
+          <span class="guide-index">01 <i>/</i> 04</span>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card"><div class="guide-card-top"><span class="guide-icon violet">Aa</span><span class="guide-no">01</span></div><h3 data-i18n="g1Title">Rasmiy uslub</h3><p data-i18n="g1Text">So‘zlashuv iboralari o‘rniga aniq, xolis va adabiy ifodalarni tanlang.</p><div class="guide-example"><del data-i18n="g1Bad">zo‘r</del><span>→</span><b data-i18n="g1Good">samarali</b></div></article>
+          <article class="guide-card"><div class="guide-card-top"><span class="guide-icon blue">↗</span><span class="guide-no">02</span></div><h3 data-i18n="g2Title">Aniq fikr</h3><p data-i18n="g2Text">Har bir xatboshida bitta asosiy g‘oyani dalil bilan yoritib bering.</p><div class="guide-example"><b data-i18n="g2Bad">Fikr</b><span>→</span><b data-i18n="g2Good">Dalil</b></div></article>
+          <article class="guide-card"><div class="guide-card-top"><span class="guide-icon amber">“ ”</span><span class="guide-no">03</span></div><h3 data-i18n="g3Title">Ishonchli manba</h3><p data-i18n="g3Text">Boshqa muallif fikridan foydalansangiz, manbani to‘g‘ri ko‘rsating.</p><div class="guide-example"><b data-i18n="g3Bad">Iqtibos</b><span>+</span><b data-i18n="g3Good">Manba</b></div></article>
+          <article class="guide-card"><div class="guide-card-top"><span class="guide-icon green">✓</span><span class="guide-no">04</span></div><h3 data-i18n="g4Title">Qayta tahrirlash</h3><p data-i18n="g4Text">Imlo, tinish belgilari va fikrlar izchilligini qayta tekshiring.</p><div class="guide-example"><b data-i18n="g4Bad">Yozish</b><span>→</span><b data-i18n="g4Good">Tahrirlash</b></div></article>
+        </div>
+      </section>
+    </main>
+    <footer><span class="footer-brand">AkademikYozuv</span><span data-i18n="footerText">Akademik yozuvni o‘rganish uchun ishlab chiqilgan</span><span class="footer-version">STUDIO · 1.0</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
